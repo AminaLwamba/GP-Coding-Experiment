@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGP Container Layout</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+    }
+
+    .agp-container {
+      width: 100vw;
+      min-height: 650px;
+      background: #282828 url('images-cg');
+      background-blend-mode: darken;
+      background-size: cover;
+      background-position: center;
+      padding: 40px 20px;
+      box-sizing: border-box;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .agp-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .agp-header h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+
+    .agp-header p {
+      margin: 10px 0 0;
+      font-size: 1.2em;
+    }
+
+    .agp-card-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .agp-card {
+      position: relative;
+      width: 28%;
+      min-width: 260px;
+      height: 350px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 8px;
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 0;
+    }
+
+    .agp-card::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      z-index: -1;
+      transition: height 0.4s ease;
+    }
+
+    .agp-card-orange::before {
+      background-color: #ff9343;
+    }
+
+    .agp-card-red::before {
+      background-color: #ff6865;
+    }
+
+    .agp-card-teal::before {
+      background-color: #72ccca;
+    }
+
+    .agp-card:hover::before {
+      height: 100%;
+    }
+
+    .agp-card img {
+      height: 70%;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .agp-card h3 {
+      margin: 10px 0 5px;
+      font-size: 1.1em;
+      color: #333;
+      z-index: 1;
+    }
+
+    .agp-card-button {
+      padding: 8px 24px;
+      font-size: 0.85em;
+      background-color: #282828;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      width: auto;
+      display: inline-block;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      z-index: 1;
+    }
+
+    .agp-card-button:hover {
+      background-color: #444;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 900px) {
+      .agp-card {
+        width: 45%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .agp-card {
+        width: 100%;
+      }
+
+      .agp-header h1 {
+        font-size: 1.6em;
+      }
+
+      .agp-header p {
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="agp-container">
+    <div class="agp-header">
+      <h1>Join us at a Gathering Point</h1>
+      <p>Connect, listen and learn with refugee leaders on the frontline</p>
+    </div>
+    <div class="agp-card-wrapper">
+      <div class="agp-card agp-card-orange" style="border-bottom: 5px solid #ff9343;">
+        <img src="images-copy/gp-web.jpg" alt="Card Image 1" />
+        <h3>Congo War</h3>
+        <a href="#" class="agp-card-button">Register</a>
+      </div>
+      <div class="agp-card agp-card-red" style="border-bottom: 5px solid #ff6865;">
+        <img src="images-copy/gp-web2.png" alt="Card Image 2" />
+        <h3>Sudan War</h3>
+        <a href="#" class="agp-card-button">Register</a>
+      </div>
+      <div class="agp-card agp-card-teal" style="border-bottom: 5px solid #72ccca;">
+        <img src="images-copy/gp-web3.jpg" alt="Card Image 3" />
+        <h3>Refugee-led Education</h3>
+        <a href="#" class="agp-card-button">Register</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
